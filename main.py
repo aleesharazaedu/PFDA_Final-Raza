@@ -18,14 +18,17 @@ class Game:
     def create_tilemap(self):
         for i, row in enumerate(tilemap):
             for j, column in enumerate(row):
+
+                Ground(self, j, i)
+
                 if column == "B":
-                   Block(self, j ,i )
-                if column == ".":
-                    Ground(self, j, i)
+                    Block(self, j, i)
+
                 if column == "P":
                     Player(self, j, i)
+
                 if column == "E":
-                    Enemy(self,j,i )
+                    Enemy(self, j, i)
         
 
     def new(self):

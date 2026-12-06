@@ -31,6 +31,7 @@ class Player(pygame.sprite.Sprite):
         self.x_change = 0
         self.y_change = 0
 
+
         self.facing = 'down'
         self.animation_loop = 1
       
@@ -141,8 +142,9 @@ class Player(pygame.sprite.Sprite):
                 self.animation_loop += 0.1
                 if self.animation_loop >= 4:
                     self.animation_loop = 0
+
 class Enemy(pygame.sprite.Sprite):
-    def __init__(self,game,x,y):
+    def __init__(self, game, x, y):
         self.game = game
         self._layer = ENEMY_LAYER
         self.groups = self.game.all_sprites, self.game.enemies
@@ -153,21 +155,36 @@ class Enemy(pygame.sprite.Sprite):
         self.width = TILESIZE
         self.height = TILESIZE
 
-        self.x_change = 0
-        self.y_change = 0 
+        self.animation_loop = 0
+        self.width = 38
+        self.height = 62
+        self.image = self.game.enemy_spritesheet.get_sprite(
+            0, 0, self.width, self.height
+        )
 
-        self.image = self.game_enemy_spritesheet.get_sprite(0, 15, self.width, self.height)
-        self.image.set_colorkey('black')
         self.rect = self.image.get_rect()
         self.rect.x = self.x
-        self.rect.y = self.y
+        self.rect.bottom = self.y + TILESIZE
 
     def update(self):
-        self.rect.x += self.x_change
-        self.rect.y += self.y_change
+        self.animate()
 
-        self.x_change = 0 
-        self.y_change = 0
+    def animate(self):
+        enemy_animations = [
+            self.game.enemy_spritesheet.get_sprite(0, 0, self.width, self.height),
+            self.game.enemy_spritesheet.get_sprite(38, 0, self.width, self.height),
+            self.game.enemy_spritesheet.get_sprite(76, 0, self.width, self.height),
+            self.game.enemy_spritesheet.get_sprite(116, 0, self.width, self.height)
+        ]
+
+        self.image = enemy_animations[math.floor(self.animation_loop)]
+
+        self.animation_loop += 0.1
+
+        if self.animation_loop >= 4:
+            self.animation_loop = 0
+
+
 
 class Block(pygame.sprite.Sprite):
     def __init__(self, game, x, y):
