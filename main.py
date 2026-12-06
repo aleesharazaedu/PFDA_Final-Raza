@@ -10,14 +10,22 @@ class Game:
         self.clock = pygame.time.Clock()
         # self.font = pygame.font.Font('Arial, 32) 
         self.running = True
-
+        self.character_spritesheet = SpriteSheet('img/reliasprite.png')
+        self.terrain_spritesheet = SpriteSheet('img/fence.png')
+        self.ground_spritesheet = SpriteSheet('img/granite.png')
+        self.enemy_spritesheet = SpriteSheet('img/enemy.png')
+        
     def create_tilemap(self):
         for i, row in enumerate(tilemap):
             for j, column in enumerate(row):
                 if column == "B":
-                    Block(self, j ,i )
+                   Block(self, j ,i )
+                if column == ".":
+                    Ground(self, j, i)
                 if column == "P":
                     Player(self, j, i)
+                if column == "E":
+                    Enemy(self,j,i )
         
 
     def new(self):
