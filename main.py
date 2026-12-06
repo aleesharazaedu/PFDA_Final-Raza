@@ -11,7 +11,17 @@ class Game:
         # self.font = pygame.font.Font('Arial, 32) 
         self.running = True
 
+    def create_tilemap(self):
+        for i, row in enumerate(tilemap):
+            for j, column in enumerate(row):
+                if column == "B":
+                    Block(self, j ,i )
+                if column == "P":
+                    Player(self, j, i)
+        
+
     def new(self):
+        self.create_tilemap
         self.playing = True
 
         self.all_sprites = pygame.sprite.LayeredUpdates()
@@ -19,7 +29,8 @@ class Game:
         self.enemies = pygame.sprite.LayeredUpdates()
         self.attacks = pygame.sprite.LayeredUpdates()
 
-        self.player = Player(self, 1, 2)
+        self.create_tilemap()
+       
 
     def events(self):
         # game loop events

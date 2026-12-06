@@ -52,7 +52,7 @@ class Player(pygame.sprite.Sprite):
             self.facing = 'down'
 
 class Block(pygame.sprite.Sprite):
-    def __init(self, game, x, y):
+    def __init__(self, game, x, y):
         self.game = game
         self._layer = BLOCK_LAYER
         self.groups = self.game.all_sprites, self.game.blocks
