@@ -61,12 +61,24 @@ class Game:
             if event.type == pygame.QUIT:
                 self.playing = False
                 self.running = False
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_SPACE:
-                
-                Attack(self, self.player.rect.x, self.player.rect.y - TILESIZE)
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_SPACE:
+                    direction = self.player.facing
 
-          
+                    x = self.player.rect.x
+                    y = self.player.rect.y
+
+                    if direction == 'up':
+                            y -= TILESIZE
+                    elif direction == 'down':
+                            y += TILESIZE
+                    elif direction == 'left':
+                            x -= TILESIZE
+                    elif direction == 'right':
+                            x += TILESIZE
+
+                    Attack(self, x, y)
+                    
 
     def update(self):
         #game loop updates
@@ -86,6 +98,11 @@ class Game:
             if self.state == "OVERWORLD":
                 self.update()
                 self.draw()
+
+                if len(self.enemies) == 0:
+                    self.win_screen()
+
+            self.clock.tick(FPS)
            
 
 
@@ -117,6 +134,18 @@ class Game:
             pygame.display.update()
 
 #TODO CREATE BATTLE SYSTEM AND LOGIC IN ORDER TO GET GAME OVER SCREEN
+
+    def win_screen(self):
+        self.screen.fill('pink')
+        text = self.font.render('You did it.', False, 'brown')
+        text_rect = text.get_rect(
+            center=(WIN_WIDTH/2, WIN_HEIGHT/2)
+        )
+        self.screen.blit(text, text_rect)
+        pygame.display.update()
+        pygame.time.delay(3000)
+        self.running = False
+        self.playing = False
 
     def intro_screen(self):
         intro = True 

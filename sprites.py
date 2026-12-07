@@ -348,7 +348,7 @@ class Attack(pygame.sprite.Sprite):
         direction = self.game.player.facing
         attack_animation = [
             self.game.attack_spritesheet.get_sprite(0, 0, self.width, self.height),
-            self.game.attack_spritesheet.get_sprite(16, 0, self.width, self.height),
+            self.game.attack_spritesheet.get_sprite(32, 0, self.width, self.height),
             self.game.attack_spritesheet.get_sprite(0, 32, self.width, self.height)
           
         ]
