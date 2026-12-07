@@ -8,12 +8,23 @@ class Game:
         pygame.init()
         self.screen = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT), pygame.SCALED)
         self.clock = pygame.time.Clock()
-        # self.font = pygame.font.Font('Arial, 32) 
+        self.font = pygame.font.Font('font/GeistPixel.ttf', 32) 
         self.running = True
+
+        #camera 
+        self.camera_x = 0
+        self.camera_y = 0
+
+        self.map_width = len(tilemap[0]) * TILESIZE
+        self.map_height = len(tilemap) * TILESIZE
+
+
         self.character_spritesheet = SpriteSheet('img/reliasprite.png')
         self.terrain_spritesheet = SpriteSheet('img/fence.png')
         self.ground_spritesheet = SpriteSheet('img/granite.png')
         self.enemy_spritesheet = SpriteSheet('img/enemy.png')
+        self.intro_background = pygame.image.load('img/bg.png')
+        self.go_background = pygame.image.load('img/gameover.png')
         
     def create_tilemap(self):
         for i, row in enumerate(tilemap):
@@ -69,10 +80,52 @@ class Game:
        
 
     def game_over(self):
-        pass
+        text = self.font.render('Game Over', True, 'white')
+        text_rect = text.get_rect(center=(WIN_WIDTH/2, WIN_HEIGHT/2))
+        restart_button = Button(10, WIN_HEIGHT - 60, 120, 50, 'white', 'black', 'Restart', 32)
+
+        for sprite in self.all_sprites:
+            sprite.kill()
+
+        while self.running:
+            for event in pygame.get.event():
+                if event.type == pygame.QUIT:
+                    self.running = False
+
+            mouse_pos = pygame.mouse.get_pos()
+            mouse_pressed = pygame.mouse.get_pressed()
+            if restart_button.is_pressed(mouse_pos, mouse_pressed):
+                self.new()
+                self.main()
+
+            self.screen.blit(self.go.background, (0,0))
+            self.screen.blit(text, text_rect)
+            self.screen.blit(restart_button.image, restart_button.rect)
+            self.clock.tick(FPS)
+            pygame.display.update()
+
+#TODO CREATE BATTLE SYSTEM AND LOGIC IN ORDER TO GET GAME OVER SCREEN
 
     def intro_screen(self):
-        pass
+        intro = True 
+        title = self.font.render('Relia', False, 'blue')
+        title_rect = title.get_rect(x=10, y=10)
+        play_button = Button(10, 50, 100, 50, 'white', 'black', 'Play', 32)
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    intro = False
+                    self.running = False
+            mouse_pos = pygame.mouse.get_pos()
+            mouse_pressed = pygame.mouse.get_pressed()
+
+            if play_button.is_pressed(mouse_pos, mouse_pressed):
+                intro = False
+            self.screen.blit(self.intro_background,(0,0))
+            self.screen.blit(title, title_rect)
+            self.screen.blit(play_button.image, play_button.rect)
+            pygame.display.update()
+            self.clock.tick(FPS)
 
 g = Game()
 g.intro_screen()
