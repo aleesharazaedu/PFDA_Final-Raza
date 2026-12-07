@@ -6,6 +6,10 @@ import sys
 class Game:
     def __init__(self):
         pygame.init()
+        pygame.mixer.init()
+        pygame.mixer.music.load("audio/battle.ogg")
+        pygame.mixer.music.set_volume(0.6)
+        pygame.mixer.music.play(-1)
         self.screen = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT), pygame.SCALED)
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font('font/GeistPixel.ttf', 32) 

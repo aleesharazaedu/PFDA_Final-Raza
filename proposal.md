@@ -4,7 +4,6 @@
 <https://github.com/aleesharazaedu/PFDA_Final-Raza/>
 
 ## Description
-1-2 sentence description of what it will do and how it is relevant to media and digital arts.
 This program will follow a simple narrative through the perspective of a controllable main character. The player can explore different locations and gain more details on their whereabouts accordingly.
 
 ## Features
