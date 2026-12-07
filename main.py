@@ -23,6 +23,7 @@ class Game:
         self.character_spritesheet = SpriteSheet('img/reliasprite.png')
         self.terrain_spritesheet = SpriteSheet('img/fence.png')
         self.ground_spritesheet = SpriteSheet('img/granite.png')
+        self.attack_spritesheet = SpriteSheet('img/attack.png')
         self.enemy_spritesheet = SpriteSheet('img/enemy.png')
         self.intro_background = pygame.image.load('img/bg.png')
         self.go_background = pygame.image.load('img/gameover.png')
@@ -37,7 +38,7 @@ class Game:
                     Block(self, j, i)
 
                 if column == "P":
-                    Player(self, j, i)
+                    self.player = Player(self, j, i)
 
                 if column == "E":
                     Enemy(self, j, i)
@@ -60,6 +61,10 @@ class Game:
             if event.type == pygame.QUIT:
                 self.playing = False
                 self.running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                
+                Attack(self, self.player.rect.x, self.player.rect.y - TILESIZE)
 
           
 
@@ -95,7 +100,7 @@ class Game:
             sprite.kill()
 
         while self.running:
-            for event in pygame.get.event():
+            for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.running = False
 
@@ -105,7 +110,7 @@ class Game:
                 self.new()
                 self.main()
 
-            self.screen.blit(self.go.background, (0,0))
+            self.screen.blit(self.go_background, (0,0))
             self.screen.blit(text, text_rect)
             self.screen.blit(restart_button.image, restart_button.rect)
             self.clock.tick(FPS)

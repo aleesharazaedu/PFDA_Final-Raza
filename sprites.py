@@ -320,3 +320,40 @@ class Button:
             return False
         return False
 
+class Attack(pygame.sprite.Sprite): 
+    def __init__(self,game,x,y):
+        self.game = game
+        self._layer = PLAYER_LAYER
+        self.groups = self.game.all_sprites, self.game.attacks
+        pygame.sprite.Sprite.__init__(self, self.groups)
+        self.x = x
+        self.y = y
+        self.width = TILESIZE
+        self.height = TILESIZE
+        self.animation_loop = 0
+        self.image = self.game.attack_spritesheet.get_sprite(0,0, self.width, self.height)
+
+        self.rect = self.image.get_rect()
+        self.rect.x = self.x
+        self.rect.y = self.y
+
+    def update(self):
+        self.animate()
+        self.collide()
+
+    def collide(self):
+        hits = pygame.sprite.spritecollide(self, self.game.enemies, True)
+
+    def animate(self):
+        direction = self.game.player.facing
+        attack_animation = [
+            self.game.attack_spritesheet.get_sprite(0, 0, self.width, self.height),
+            self.game.attack_spritesheet.get_sprite(16, 0, self.width, self.height),
+            self.game.attack_spritesheet.get_sprite(0, 32, self.width, self.height)
+          
+        ]
+
+        self.image = attack_animation[math.floor(self.animation_loop)]
+        self.animation_loop += 0.5
+        if self.animation_loop >=3:
+            self.kill()
