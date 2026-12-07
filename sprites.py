@@ -106,7 +106,8 @@ class Player(pygame.sprite.Sprite):
     def collide_enemy(self):
         hits = pygame.sprite.spritecollide(self, self.game.enemies, False)
         if hits:
-            pass
+            self.game.current_enemy = hits[0]
+            self.game.state = "BATTLE"
 
     def collide_blocks(self, direction):
         if direction == "x":

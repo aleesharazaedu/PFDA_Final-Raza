@@ -10,14 +10,15 @@ class Game:
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font('font/GeistPixel.ttf', 32) 
         self.running = True
-
+        pygame.display.set_caption('Relia')
         #camera 
         self.camera_x = 0
         self.camera_y = 0
 
         self.map_width = len(tilemap[0]) * TILESIZE
         self.map_height = len(tilemap) * TILESIZE
-
+        self.state = "OVERWORLD"
+        self.current_enemy = None
 
         self.character_spritesheet = SpriteSheet('img/reliasprite.png')
         self.terrain_spritesheet = SpriteSheet('img/fence.png')
