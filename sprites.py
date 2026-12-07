@@ -103,11 +103,6 @@ class Player(pygame.sprite.Sprite):
 
             self.facing = 'down'
 
-    def collide_enemy(self):
-        hits = pygame.sprite.spritecollide(self, self.game.enemies, False)
-        if hits:
-            self.game.current_enemy = hits[0]
-            self.game.state = "BATTLE"
 
     def collide_blocks(self, direction):
         if direction == "x":
@@ -124,6 +119,16 @@ class Player(pygame.sprite.Sprite):
                     self.rect.y = hits[0].rect.top - self.rect.height
                 if self.y_change < 0:
                     self.rect.y = hits[0].rect.bottom
+
+    def collide_enemy(self):
+        hits = pygame.sprite.spritecollide(
+            self, self.game.enemies, False
+        )
+        if hits: 
+            self.kill()
+            self.game.playing = False
+
+      
 
     def animate(self):
         down_animations = [self.game.character_spritesheet.get_sprite(0, 4 , self.width, self.height),
@@ -193,8 +198,12 @@ class Enemy(pygame.sprite.Sprite):
         self.y = y * TILESIZE
         self.width = TILESIZE
         self.height = TILESIZE
-
-        self.animation_loop = 0
+        self.x_change = 0
+        self.y_change = 0
+        self.facing = 'left'
+        self.animation_loop = 1
+        self.movement_loop = 0
+        self.max_travel = random.randint(7,29)
         self.width = 38
         self.height = 62
         self.image = self.game.enemy_spritesheet.get_sprite(
@@ -206,7 +215,30 @@ class Enemy(pygame.sprite.Sprite):
         self.rect.bottom = self.y + TILESIZE
 
     def update(self):
+        self.movement()
         self.animate()
+        self.rect.x += self.x_change
+        self.rect.y += self.y_change
+        self.x_change = 0
+        self.y_change = 0
+       
+
+    def movement(self):
+        if self.facing == 'left':
+            self.x_change -= ENEMY_SPEED
+            self.movement_loop += 1
+
+        if self.movement_loop >= self.max_travel:
+            self.facing = 'right'
+            self.movement_loop = 0
+
+        elif self.facing == 'right':
+            self.x_change += ENEMY_SPEED
+            self.movement_loop += 1
+
+        if self.movement_loop >= self.max_travel:
+            self.facing = 'left'
+            self.movement_loop = 0
 
     def animate(self):
         enemy_animations = [

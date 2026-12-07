@@ -56,11 +56,12 @@ class Game:
        
 
     def events(self):
-        # game loop events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.playing = False
                 self.running = False
+
+          
 
     def update(self):
         #game loop updates
@@ -76,9 +77,14 @@ class Game:
         # event loop
         while self.playing:
             self.events()
-            self.update()
-            self.draw()
-       
+
+            if self.state == "OVERWORLD":
+                self.update()
+                self.draw()
+           
+
+
+  
 
     def game_over(self):
         text = self.font.render('Game Over', True, 'white')
